@@ -19,8 +19,13 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Nusantara Ring Runner entrypoint: hands in the chase-view flight game in game/
+// (a red-and-white amphibious plane threading twelve golden rings over a tropical
+// archipelago) together with its four screenshots, and writes the judge's dossier.
+const gameTitle = 'Nusantara Ring Runner';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+console.log(`${gameTitle}: preparing game, screenshots and dossier in ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
